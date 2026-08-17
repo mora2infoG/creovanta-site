@@ -205,14 +205,15 @@ button { font: inherit; }
 }
 
 /* Hero board — fixed height, width derived from the ad ratio */
+.hero__board { margin-top: clamp(38px, 6vw, 66px); }
 .board {
   display: flex; align-items: flex-end; gap: clamp(10px, 1.6vw, 18px);
   overflow-x: auto; padding-bottom: 6px;
-  scrollbar-width: thin;
+  min-width: 0; scrollbar-width: thin;
 }
 .slot {
   flex: none;
-  height: clamp(150px, 21vw, 250px);
+  height: clamp(112px, 17vw, 218px);
   aspect-ratio: var(--ar);
   display: flex; flex-direction: column; justify-content: flex-end;
   padding: 12px;
@@ -235,16 +236,18 @@ button { font: inherit; }
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(40px, 6vw, 70px); }
 .hero__grid {
-  display: grid; grid-template-columns: 1.15fr .85fr;
-  gap: clamp(28px, 5vw, 72px); align-items: end;
+  display: grid; grid-template-columns: 1.45fr .55fr;
+  gap: clamp(28px, 5vw, 64px); align-items: end;
 }
+.hero__grid > * { min-width: 0; }
 .hero__sub { margin-top: 26px; }
 .hero__meta {
-  margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+  padding-top: 18px; border-top: 1px solid var(--line);
   font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
   text-transform: uppercase; color: var(--ink-45);
 }
-.hero__meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero__meta span { display: inline-flex; align-items: center; gap: 9px; }
 .hero__meta span::before {
   content: ""; width: 5px; height: 5px; background: var(--blue); flex: none;
 }
@@ -294,6 +297,7 @@ button { font: inherit; }
 
 /* ---------- Split / cards ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: start; }
+.split > *, .contact-grid > *, .cards > *, .plans > * { min-width: 0; }
 .split--narrow { grid-template-columns: .8fr 1.2fr; }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -509,6 +513,8 @@ button { font: inherit; }
   body { font-size: 16px; }
   .steps { grid-template-columns: 1fr; }
   .field--row { grid-template-columns: 1fr; }
+  .slot { height: 148px; }
+  .board { margin-inline: 0; }
   .deflist div { grid-template-columns: 1fr; gap: 4px; }
 }
 
